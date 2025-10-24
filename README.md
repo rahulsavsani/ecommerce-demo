@@ -126,7 +126,7 @@ Once the application is running, it will be available at: **http://localhost:808
 | `POST` | `/api/orders` | Create a new order | OrderDTO (JSON) |
 | `GET` | `/api/orders/{id}` | Get order by ID | - |
 | `GET` | `/api/orders` | Get filtered orders | Query Parameters |
-| `PUT` | `/api/orders/{id}/cancel` | Cancel an order | - |
+| `PATCH` | `/api/orders/{id}/cancel` | Cancel an order | - |
 
 ### Example API Calls
 
@@ -180,7 +180,7 @@ curl "http://localhost:8080/api/orders?orderDateFrom=2025-10-01T00:00:00&orderDa
 #### 4. Cancel Order
 
 ```bash
-curl -X PUT http://localhost:8080/api/orders/1/cancel
+curl -X PATCH http://localhost:8080/api/orders/1/cancel
 ```
 
 ### Response Formats
@@ -404,12 +404,6 @@ Invalid transitions will throw `InvalidOrderStateTransitionException`.
 
 ---
 
-## 📄 License
-
-This project is for educational and demonstration purposes.
-
----
-
 ## 🎯 Next Steps
 
 After running the application, you can:
@@ -421,11 +415,4 @@ After running the application, you can:
 
 ---
 
-## 📞 Support
-
-For questions or issues, please contact the development team.
-
----
-
-**Happy Coding! 🚀**
 
