@@ -2,21 +2,6 @@
 
 A robust Spring Boot application for managing e-commerce orders with state-based order processing, scheduled jobs, and comprehensive REST APIs.
 
-## 📋 Table of Contents
-
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Running the Application](#running-the-application)
-- [API Endpoints](#api-endpoints)
-- [Database](#database)
-- [Testing](#testing)
-- [Project Structure](#project-structure)
-- [Configuration](#configuration)
-- [Author](#author)
-
----
 
 ## ✨ Features
 
@@ -123,33 +108,41 @@ Once the application is running, it will be available at: **http://localhost:808
 
 | Method | Endpoint | Description | Request Body |
 |--------|----------|-------------|--------------|
-| `POST` | `/api/orders` | Create a new order | OrderDTO (JSON) |
-| `GET` | `/api/orders/{id}` | Get order by ID | - |
-| `GET` | `/api/orders` | Get filtered orders | Query Parameters |
-| `PATCH` | `/api/orders/{id}/cancel` | Cancel an order | - |
+| `POST` | `/orders` | Create a new order | OrderDTO (JSON) |
+| `GET` | `/orders/{orderId}` | Get order by ID | - |
+| `GET` | `/orders/customer/{customerId}` | Get filtered orders | Query Parameters |
+| `PATCH` | `/orders/cancel/{orderId}` | Cancel an order | - |
 
 ### Example API Calls
 
-#### 1. Create Order
+## 1. Create Order - ADVANCE Payment (Valid ✅)
 
 ```bash
-curl -X POST http://localhost:8080/api/orders \
+curl -X POST http://localhost:8080/orders \
   -H "Content-Type: application/json" \
   -d '{
     "customerId": 1001,
+    "orderDate": "2025-10-24T17:00:00",
     "totalAmount": 250.00,
     "taxAmount": 20.00,
-    "couponDiscount": 10.00,
+    "couponDiscount": 15.00,
+    "deliverySpeed": "REGULAR",
+    "deliveryFee": 10.00,
+    "estimatedDeliveryDate": "2025-10-29T17:00:00",
     "paymentType": "ADVANCE",
     "paymentStatus": "PAID",
-    "deliverySpeed": "EXPRESS",
-    "deliveryFee": 15.00,
     "orderItems": [
       {
         "productId": 101,
         "quantity": 2,
-        "price": 100.00,
-        "subtotal": 200.00
+        "price": 99.99,
+        "subtotal": 199.98
+      },
+      {
+        "productId": 102,
+        "quantity": 1,
+        "price": 50.00,
+        "subtotal": 50.00
       }
     ]
   }'
@@ -158,29 +151,23 @@ curl -X POST http://localhost:8080/api/orders \
 #### 2. Get Order by ID
 
 ```bash
-curl http://localhost:8080/api/orders/1
+curl -X GET http://localhost:8080/orders/1
 ```
 
 #### 3. Get Filtered Orders
 
 ```bash
 # Filter by customer ID
-curl "http://localhost:8080/api/orders?customerId=1001"
+curl -X GET http://localhost:8080/orders/customer/1001
 
 # Filter by order status
-curl "http://localhost:8080/api/orders?orderStatus=PENDING"
-
-# Filter by multiple criteria
-curl "http://localhost:8080/api/orders?customerId=1001&orderStatus=PENDING&paymentType=ADVANCE&page=0&size=10"
-
-# Filter by date range
-curl "http://localhost:8080/api/orders?orderDateFrom=2025-10-01T00:00:00&orderDateTo=2025-10-31T23:59:59"
+curl -X GET "http://localhost:8080/orders/customer/1001?orderStatus=PENDING"
 ```
 
 #### 4. Cancel Order
 
 ```bash
-curl -X PATCH http://localhost:8080/api/orders/1/cancel
+curl -X PATCH http://localhost:8080/orders/cancel/1
 ```
 
 ### Response Formats
@@ -347,38 +334,6 @@ The application runs a **Quartz job every 5 minutes** that:
 - Logs the results
 
 You can modify the schedule in `QuartzConfig.java`.
-
----
-
-## 🔧 Troubleshooting
-
-### Port Already in Use
-
-If port 8080 is already in use, change it in `application.properties`:
-```properties
-server.port=8081
-```
-
-### Maven Not Found
-
-Ensure Maven is installed and added to your PATH:
-```bash
-export PATH=/path/to/maven/bin:$PATH  # Linux/Mac
-set PATH=C:\path\to\maven\bin;%PATH%  # Windows
-```
-
-### Java Version Issues
-
-Ensure you're using Java 17 or higher:
-```bash
-java -version
-```
-
-If needed, set `JAVA_HOME`:
-```bash
-export JAVA_HOME=/path/to/jdk-17      # Linux/Mac
-set JAVA_HOME=C:\path\to\jdk-17       # Windows
-```
 
 ---
 
